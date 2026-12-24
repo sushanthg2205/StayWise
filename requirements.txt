@@ -1,0 +1,15 @@
+pandas
+numpy
+duckdb
+dbt-duckdb
+Faker
+python-dotenv
+pyarrow
+streamlit
+plotly
+reportlab
+pypdf
+sentence-transformers
+faiss-cpu
+pytest
+requests

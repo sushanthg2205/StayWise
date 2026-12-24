@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: mart_booking_summary
+    description: One row per booking with aggregated related metrics.
+    columns:
+      - name: booking_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: guest_id
+        data_tests:
+          - not_null
+
+      - name: property_id
+        data_tests:
+          - not_null
+
+  - name: mart_city_performance
+    description: Booking performance by property city and currency.
+    columns:
+      - name: property_city
+        data_tests:
+          - not_null
+
+  - name: mart_property_performance
+    description: One row per property listing.
+    columns:
+      - name: property_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_payment_analytics
+    description: Payment metrics by method, status and currency.
+    columns:
+      - name: payment_count
+        data_tests:
+          - not_null
+
+  - name: mart_guest_analytics
+    description: One row per guest with booking behavior.
+    columns:
+      - name: guest_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_support_analytics
+    description: Support metrics by issue, priority and status.
+    columns:
+      - name: ticket_count
+        data_tests:
+          - not_null

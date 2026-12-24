@@ -1,0 +1,37 @@
+﻿# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Generated data
+data/raw/*
+data/warehouse/*
+data/search/*
+data/documents/*
+*.duckdb
+*.duckdb.wal
+
+# dbt artifacts
+dbt/target/
+dbt/logs/
+staywise_dbt/target/
+staywise_dbt/logs/
+
+# Runtime logs
+logs/
+*.log
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.backup

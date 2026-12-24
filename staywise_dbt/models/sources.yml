@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: staywise_silver
+    description: Validated StayWise Silver warehouse tables.
+    schema: silver
+
+    tables:
+      - name: bookings
+        description: Validated booking transactions.
+
+      - name: guests
+        description: Guest profiles.
+
+      - name: hosts
+        description: Property host profiles.
+
+      - name: properties
+        description: Property listings and attributes.
+
+      - name: payments
+        description: Booking payment transactions.
+
+      - name: reviews
+        description: Guest property reviews.
+
+      - name: support_tickets
+        description: Guest support requests.

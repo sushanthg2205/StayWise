@@ -1,0 +1,134 @@
+version: 2
+
+models:
+  - name: stg_guests
+    description: Staged guest profiles.
+    columns:
+      - name: guest_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_hosts
+    description: Staged host profiles.
+    columns:
+      - name: host_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_properties
+    description: Staged property listings.
+    columns:
+      - name: property_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: host_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_hosts')
+                field: host_id
+
+  - name: stg_bookings
+    description: Staged booking transactions.
+    columns:
+      - name: booking_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: guest_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_guests')
+                field: guest_id
+
+      - name: property_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_properties')
+                field: property_id
+
+      - name: total_amount
+        data_tests:
+          - not_null
+
+  - name: stg_payments
+    description: Staged payment transactions.
+    columns:
+      - name: payment_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: booking_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_bookings')
+                field: booking_id
+
+  - name: stg_reviews
+    description: Staged guest reviews.
+    columns:
+      - name: review_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: booking_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_bookings')
+                field: booking_id
+
+      - name: guest_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_guests')
+                field: guest_id
+
+      - name: property_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_properties')
+                field: property_id
+
+  - name: stg_support_tickets
+    description: Staged guest support tickets.
+    columns:
+      - name: ticket_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: booking_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_bookings')
+                field: booking_id
+
+      - name: guest_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_guests')
+                field: guest_id
