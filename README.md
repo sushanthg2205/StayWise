@@ -391,6 +391,26 @@ The Guest Support Agent tests cover:
 - Add an LLM-based response generation layer with grounded citations.
 - Deploy the dashboard and copilot to a cloud environment.
 
+## Dashboard Screenshots
+
+### 1. Executive Overview
+![Executive Overview](screenshots/01-executive-overview.png)
+
+### 2. Booking Analytics
+![Booking Analytics](screenshots/02-booking-analytics.png)
+
+### 3. City and Property Analytics
+![City and Property Analytics](screenshots/03-city-property-analytics.png)
+
+### 4. Payment Analytics
+![Payment Analytics](screenshots/04-payment-analytics.png)
+
+### 5. Support Analytics
+![Support Analytics](screenshots/05-support-analytics.png)
+
+### 6. Guest Support Copilot
+![Guest Support Copilot](screenshots/06-guest-support-copilot.png)
+
 ## Author
 
 **Sushanth Gundati**
